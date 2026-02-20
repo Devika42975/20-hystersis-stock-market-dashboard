@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📈 Stock Market Dashboard</h1>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section card">
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="stockSearch" 
+                    class="search-input" 
+                    placeholder="Enter stock symbol (e.g., AAPL, MSFT, GOOGL)"
+                    autocomplete="off"
+                >
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+        </section>
+
+        <!-- Stock Info Display -->
+        <section id="stockInfo" class="stock-info card hidden">
+            <div class="stock-header">
+                <h2 id="stockSymbol" class="stock-symbol"></h2>
+                <button id="addToWatchlist" class="watchlist-btn" title="Add to watchlist">⭐</button>
+            </div>
+            <div class="stock-details">
+                <div class="detail-item">
+                    <span class="detail-label">Current Price</span>
+                    <span id="currentPrice" class="detail-value price"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Day High</span>
+                    <span id="dayHigh" class="detail-value high"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Day Low</span>
+                    <span id="dayLow" class="detail-value low"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Volume</span>
+                    <span id="volume" class="detail-value"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Change</span>
+                    <span id="change" class="detail-value"></span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Change %</span>
+                    <span id="changePercent" class="detail-value"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section id="chartSection" class="chart-section card hidden">
+            <h3>Price History</h3>
+            <canvas id="priceChart"></canvas>
+        </section>
+
+        <!-- Watchlist Section -->
+        <section class="watchlist-section card">
+            <div class="watchlist-header">
+                <h3>Watchlist</h3>
+                <button id="clearWatchlist" class="clear-btn">Clear All</button>
+            </div>
+            <div id="watchlistContainer" class="watchlist-container">
+                <p class="empty-watchlist">No stocks in watchlist. Search and add stocks to track them.</p>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
